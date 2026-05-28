@@ -1,0 +1,45 @@
+// Automatic Irrigation System Code 
+ 
+const int moisturePin = A0; // Soil moisture sensor analog output 
+connected to A0 
+const int relayPin = 7;     // Relay signal pin connected to 
+Digital Pin 7 
+ 
+// Threshold for watering (Adjust this value based on your 
+testing) 
+// Analog readings typically range from 0 (very wet) to 1023 
+(completely dry) 
+const int dryThreshold = 700;  
+ 
+void setup() { 
+  Serial.begin(9600);         // Start serial communication for 
+monitoring 
+  pinMode(moisturePin, INPUT); // Set moisture sensor pin as input 
+  pinMode(relayPin, OUTPUT);   // Set relay pin as output 
+   
+  // Keep the pump off at the start.  
+  // Note: If your relay turns ON when it receives HIGH, change 
+this to LOW. 
+  digitalWrite(relayPin, HIGH);  
+} 
+ 
+void loop() { 
+  // Read the analog value from the soil moisture sensor 
+  int moistureValue = analogRead(moisturePin); 
+   
+  // Print the value to the Serial Monitor 
+  Serial.print("Soil Moisture Level: "); 
+  Serial.println(moistureValue); 
+  
+  // Check if the soil is dry 
+  if (moistureValue > dryThreshold) { 
+    Serial.println("Soil is DRY. Turning pump ON..."); 
+    digitalWrite(relayPin, LOW);  // Triggers active-low relay to 
+turn pump ON 
+  }  
+  else { 
+    Serial.println("Soil is WET. Turning pump OFF..."); 
+    digitalWrite(relayPin, HIGH); // Turns active-low relay OFF 
+  } 
+  delay(1000); // Wait 1 second before taking the next reading 
+} 
